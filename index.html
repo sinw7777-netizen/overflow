@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#0f172a">
-  <title>편입 준비 한눈에 - AI 편입 비서</title>
+  <title>편입 준비 한눈에 - AI 편입 비서 (ver0.7)</title>
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="./css/style.css" />
 </head>
 <body>
 
@@ -31,17 +31,17 @@
     <button class="nav-tab-btn" data-page="profile"><span class="nav-icon">○</span>설정</button>
   </nav>
 
-  <!-- 로그인 전용 모달 (data/universities.json의 accounts 데이터 연동) -->
-  <div class="login-modal-overlay" id="loginOverlay">
+  <!-- 로그인 전용 모달 (Google Sheets API 및 3개 계정 연동) -->
+  <div class="login-modal-overlay" id="loginOverlay" onclick="if(event.target===this) closeLoginModal()">
     <div class="login-modal-window">
       <div class="login-modal-header">
         <h3>수험생 계정 로그인</h3>
         <button class="btn-close-modal" onclick="closeLoginModal()" aria-label="닫기">✕</button>
       </div>
-      <p class="sub" style="margin-bottom:12px">JSON에 등록된 계정별로 목표 대학과 체크리스트가 독립 저장됩니다. (통일 비밀번호: <b>12345678</b>)</p>
+      <p class="sub" style="margin-bottom:12px">구글 시트 DB에 등록된 계정별로 목표 대학과 체크리스트가 실시간 동기화됩니다. (통일 비밀번호: <b>12345678</b>)</p>
       <div class="login-fields">
-        <input type="text" id="loginId" placeholder="아이디 (overflow7777 / hong7777 / transfer7777)" value="overflow7777">
-        <input type="password" id="loginPw" placeholder="비밀번호 (12345678)" value="12345678">
+        <input type="text" id="loginId" placeholder="아이디 (overflow7777 / hong7777 / transfer7777)" value="overflow7777" onkeydown="if(event.key==='Enter') executeLogin()">
+        <input type="password" id="loginPw" placeholder="비밀번호 (12345678)" value="12345678" onkeydown="if(event.key==='Enter') executeLogin()">
       </div>
       <label class="login-agree-label">
         <input type="checkbox" id="loginAgree" checked>
@@ -50,7 +50,7 @@
       <button class="btn" style="margin-top:8px;margin-bottom:12px" onclick="executeLogin()">로그인하기</button>
       
       <div class="preset-account-box">
-        <span class="preset-title">⚡ 계정별 1초 전환 테스트 (클릭 시 바로 로그인)</span>
+        <span class="preset-title">⚡ 계정별 1초 전환 테스트 (클릭 시 시트 인증 & 로그인)</span>
         <div class="preset-btn-list" id="presetAccountBtnList">
           <button type="button" class="btn secondary small" onclick="quickDemoLogin('overflow7777')">1. 오버플로우 (인하·성균관·한양)</button>
           <button type="button" class="btn secondary small" onclick="quickDemoLogin('hong7777')">2. 홍길동 (연세·고려·중앙)</button>
@@ -76,6 +76,6 @@
   <div class="toast-msg" id="toastMsg">저장되었습니다.</div>
 </div>
 
-<script src="js/app.js"></script>
+<script src="./js/app.js"></script>
 </body>
 </html>
