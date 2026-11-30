@@ -798,6 +798,7 @@ function renderHome() {
           <div style="display:flex;align-items:center;gap:6px">
             <span class="priority-tag p${idx + 1}">${idx + 1}순위</span>
             <span style="font-size:12px;font-weight:700;color:var(--primary)">진행률 ${calcTargetProgress(t)}%</span>
+            ${Object.values(t.notes || {}).filter(v => String(v || '').trim()).length > 0 ? `<span style="font-size:11px;font-weight:600;color:var(--ink-500);background:var(--soft);padding:2px 6px;border-radius:4px">메모 ${Object.values(t.notes || {}).filter(v => String(v || '').trim()).length}건</span>` : ''}
           </div>
           <div class="drag-handle" title="순서 변경">≡</div>
         </div>
@@ -1369,7 +1370,7 @@ function renderProfile() {
   ` : ''}
 
   <div class="tip-box" style="margin-top:16px">
-    💡 <strong>프로토타입 v2.8 (모듈 분리본):</strong> Google Sheets API 실시간 동기화, 3개 계정 독립 저장, '요강안내' 탭 개편, 비로그인 보호 모드가 모두 포함되어 있습니다.
+    💡 <strong>프로토타입 v0.7 (모듈 분리본):</strong> Google Sheets API 실시간 동기화, 3개 계정 독립 저장, '요강안내' 탭 개편, 비로그인 보호 모드가 모두 포함되어 있습니다.
   </div>
 
   <!-- 설정 화면 하단 개인정보 처리약관 안내 -->
